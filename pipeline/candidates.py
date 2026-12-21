@@ -12,5 +12,6 @@ def generate_candidates(image):
     boxes = []
     for blob in image["blobs"]:
         x1, y1 = blob["x"], blob["y"]
-        boxes.append((x1, y1, x1 + blob["w"], y1 + blob["h"]))
+        if blob["w"] >= 32 and blob["h"] >= 32:
+            boxes.append((x1, y1, x1 + blob["w"], y1 + blob["h"]))
     return sorted(boxes)
